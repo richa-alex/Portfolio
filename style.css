@@ -2119,3 +2119,79 @@ footer i {
         align-items: center;
     }
 }
+
+/* ========== CLIENT LOGOS MARQUEE ========== */
+.clients-section {
+    padding: 50px 0 60px;
+    background: var(--cream);
+    overflow: hidden;
+}
+
+.clients-label {
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 34px;
+    opacity: 0.85;
+}
+
+.marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    /* Fade edges so logos don't snap in/out */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: max-content;
+    animation: marqueeScroll 40s linear infinite;
+    will-change: transform;
+}
+
+/* Pause on hover — nice touch so recruiters can read the logos */
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height:90px;      /* was 60px → now 90px */
+    width: 190px;      /* was 130px → now 190px */
+    opacity: 1;
+    filter: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.marquee-item:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.marquee-item img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .clients-section { padding: 40px 0 50px; }
+    .marquee-track { gap: 40px; animation-duration: 28s; }
+    .marquee-item { height: 45px; width: 100px; }
+}

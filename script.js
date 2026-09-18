@@ -45,7 +45,7 @@ function startIntroAnimation() {
     // Wait for animation to complete (coffee fill + logo fade in)
     introTimer = setTimeout(() => {
         hideIntro();
-    }, 100); // matches CSS transition durations (1.2s fill + 1.4s logo)
+    }, 2800); // matches CSS transition durations (1.2s fill + 1.4s logo)
 }
 function hideIntro() {
     if (introDiv && !introDiv.classList.contains('hide')) {
